@@ -1,13 +1,13 @@
 import SimpleLightbox from 'simplelightbox';
 import 'simplelightbox/dist/simple-lightbox.min.css';
+import iziToast from 'izitoast';
+import 'izitoast/dist/css/iziToast.min.css';
 
-const galleryContainer = document.querySelector('.gallery');
+const gallery = document.querySelector('.gallery');
 const loader = document.querySelector('.loader');
+const loadMoreBtn = document.querySelector('.load-more');
 
-const lightbox = new SimpleLightbox('.gallery a', {
-  captionsData: 'alt',
-  captionDelay: 250,
-});
+let lightbox;
 
 export function createGallery(images) {
   const markup = images
@@ -26,23 +26,35 @@ export function createGallery(images) {
         <img src="${webformatURL}" alt="${tags}" loading="lazy" />
         <div class="image-overlay">
           <ul class="info">
-            <li><b>Likes:</b> ${likes}</li>
-            <li><b>Views:</b> ${views}</li>
-            <li><b>Comments:</b> ${comments}</li>
-            <li><b>Downloads:</b> ${downloads}</li>
+            <li class="info-item"><b>Likes</b>${likes}</li>
+            <li class="info-item"><b>Views</b>${views}</li>
+            <li class="info-item"><b>Comments</b>${comments}</li>
+            <li class="info-item"><b>Downloads</b>${downloads}</li>
           </ul>
         </div>
       </a>
     </li>`
     )
     .join('');
-  galleryContainer.insertAdjacentHTML('beforeend', markup);
 
-  lightbox.refresh();
+  gallery.insertAdjacentHTML('beforeend', markup);
+
+  if (lightbox) {
+    lightbox.refresh();
+  } else {
+    lightbox = new SimpleLightbox('.gallery a', {
+      captionsData: 'alt',
+      captionDelay: 250,
+    });
+  }
 }
 
 export function clearGallery() {
-  galleryContainer.innerHTML = '';
+  gallery.innerHTML = '';
+  if (lightbox) {
+    lightbox.destroy();
+    lightbox = null;
+  }
 }
 
 export function showLoader() {
@@ -51,4 +63,31 @@ export function showLoader() {
 
 export function hideLoader() {
   loader.classList.add('hidden');
+}
+
+export function showLoadMoreButton() {
+  loadMoreBtn.classList.remove('hidden');
+}
+
+export function hideLoadMoreButton() {
+  loadMoreBtn.classList.add('hidden');
+}
+
+export function showEndMessage() {
+  iziToast.info({
+    title: 'Info',
+    message: "We're sorry, but you've reached the end of search results.",
+    position: 'topRight',
+  });
+}
+
+export function smoothScroll() {
+  const { height: cardHeight } = document
+    .querySelector('.gallery-item')
+    .getBoundingClientRect();
+
+  window.scrollBy({
+    top: cardHeight * 2,
+    behavior: 'smooth',
+  });
 }

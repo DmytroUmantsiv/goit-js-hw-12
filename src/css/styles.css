@@ -65,12 +65,13 @@
 
 .form button {
   padding: 8px 16px;
-  background-color: #4f7cff;
+  background-color: #4e75ff;
   color: #fff;
   width: 91px;
   border: none;
   border-radius: 6px;
   font-size: 16px;
+  font-weight: 500;
   cursor: pointer;
   transition: background-color 0.3s ease;
 }
@@ -146,4 +147,28 @@
 
   line-height: 2;
   opacity: 0.9;
+}
+
+.load-more {
+  display: block;
+  margin: 32px auto 44px;
+  padding: 8px 16px;
+  background-color: #4e75ff;
+  color: #fff;
+  width: 125px;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.load-more:hover {
+  background: #6c8cff;
+}
+
+.load-more.hidden {
+  display: none;
 }
